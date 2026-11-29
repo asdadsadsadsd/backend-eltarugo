@@ -11,10 +11,13 @@ const swaggerDocument = require('./config/swagger');
 const aplicacion = express();
 aplicacion.use(cors());
 aplicacion.use(express.json({ limit: '5mb' }));
-aplicacion.use('/api/auth', rutasAuth);
-aplicacion.use('/api/usuarios', rutasUsuarios);
-aplicacion.use('/api/medallas', rutasMedallas);
-aplicacion.use('/api/user-img', rutasUserImg);
+
+v1.use('/auth', rutasAuth);
+v1.use('/usuarios', rutasUsuarios);
+v1.use('/medallas', rutasMedallas);
+v1.use('/user-img', rutasUserImg);
+aplicacion.use('/api/v1', v1);
+
 aplicacion.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 aplicacion.use((peticion, respuesta) => respuesta.status(404).json({ error: 'Ruta no encontrada' }));
 
